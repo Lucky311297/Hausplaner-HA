@@ -143,6 +143,10 @@
         "title": {
           "name": "Titel",
           "description": ""
+        },
+        "missing_ok": {
+          "name": "Fehlt ist ok",
+          "description": "Kein Fehler, wenn keine offene Aufgabe mit dem Titel existiert"
         }
       }
     },

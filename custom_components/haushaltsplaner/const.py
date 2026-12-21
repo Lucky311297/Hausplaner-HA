@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "haushaltsplaner"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 STORAGE_KEY = "haushaltsplaner.data"
 STORAGE_VERSION = 1

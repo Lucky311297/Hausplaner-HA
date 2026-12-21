@@ -56,6 +56,7 @@ TASK_COMPLETE_SCHEMA = vol.All(
         {
             vol.Optional("task_id"): cv.string,
             vol.Optional("title"): cv.string,
+            vol.Optional("missing_ok", default=False): cv.boolean,
         }
     ),
     cv.has_at_least_one_key("task_id", "title"),
@@ -175,6 +176,8 @@ def async_register_services(hass: HomeAssistant) -> None:
         task_id = call.data.get("task_id")
         if not task_id:
             task = _find_open(store, call.data["title"])
+            if task is None and call.data.get("missing_ok"):
+                return {"task_id": None, "next_due": None}
             if task is None:
                 raise ServiceValidationError(
                     f"Keine offene Aufgabe „{call.data['title']}“ gefunden"

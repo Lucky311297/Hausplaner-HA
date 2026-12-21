@@ -64,6 +64,10 @@ task_complete:
     title:
       selector:
         text:
+    missing_ok:
+      default: false
+      selector:
+        boolean:
 bulk_reschedule:
   fields:
     days:

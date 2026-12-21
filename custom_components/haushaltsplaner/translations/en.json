@@ -143,6 +143,10 @@
         "title": {
           "name": "Title",
           "description": ""
+        },
+        "missing_ok": {
+          "name": "Missing is ok",
+          "description": "No error if no open task has that title"
         }
       }
     },
