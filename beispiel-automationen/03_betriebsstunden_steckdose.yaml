@@ -1,0 +1,40 @@
+# a) Lüftungsfilter nach 500 Betriebsstunden  b) Waschmaschine fertig → ausräumen
+- alias: "Haushaltsplaner – Lüftungsfilter wechseln"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.lueftung_betriebsstunden_seit_filterwechsel   # z. B. history_stats/utility_meter
+      above: 500
+  actions:
+    - action: haushaltsplaner.task_create
+      data:
+        title: "Lüftungsfilter wechseln"
+        area: technik
+        priority: hoch
+        due: "{{ now().date() + timedelta(days=7) }}"
+        duration_min: 20
+        tags: [wartung, filter]
+        dedupe: true
+
+- alias: "Haushaltsplaner – Waschmaschine ausräumen"
+  mode: single
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.waschmaschine_steckdose_leistung   # anpassen
+      below: 3
+      for: "00:03:00"
+  conditions:
+    # nur wenn vorher wirklich gewaschen wurde
+    - condition: template
+      value_template: "{{ (trigger.from_state.state | float(0)) < 3 and is_state('input_boolean.waschmaschine_laeuft', 'on') }}"
+  actions:
+    - action: input_boolean.turn_off
+      target: { entity_id: input_boolean.waschmaschine_laeuft }
+    - action: haushaltsplaner.task_create
+      data:
+        title: "Waschmaschine ausräumen"
+        area: haushalt
+        priority: hoch
+        due: "{{ now().date() }}"
+        assignee: person.alex          # optional: person.* oder HA-User-ID
+        dedupe: true
+# Hilfs-Automation: input_boolean.waschmaschine_laeuft einschalten, wenn Leistung > 10 W für 2 min.

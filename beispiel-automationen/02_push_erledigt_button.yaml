@@ -1,0 +1,47 @@
+# Push-Benachrichtigung mit „Erledigt“-Button → haushaltsplaner.task_complete
+# Teil 1: Aufgabe erstellen und Push senden (task_id aus der Service-Response)
+- alias: "Haushaltsplaner – Müll rausbringen (Push)"
+  mode: single
+  triggers:
+    - trigger: time
+      at: "19:00:00"
+  conditions:
+    - condition: time
+      weekday: [tue]
+  actions:
+    - action: haushaltsplaner.task_create
+      data:
+        title: "Müll rausbringen"
+        area: haushalt
+        due: "{{ now().date() }}"
+        dedupe: true
+      response_variable: res
+    - action: notify.mobile_app_handy        # anpassen
+      data:
+        title: "Haushaltsplaner"
+        message: "Heute: Müll rausbringen 🗑️"
+        data:
+          tag: "hp-{{ res.task_id }}"
+          actions:
+            - action: "HP_DONE_{{ res.task_id }}"
+              title: "Erledigt"
+            - action: "URI"
+              title: "Öffnen"
+              uri: "/haushaltsplaner"
+# Teil 2: Button-Klick auswerten
+- alias: "Haushaltsplaner – Push-Button Erledigt"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mobile_app_notification_action
+  conditions:
+    - "{{ trigger.event.data.action is string and trigger.event.data.action.startswith('HP_DONE_') }}"
+  actions:
+    - action: haushaltsplaner.task_complete
+      data:
+        task_id: "{{ trigger.event.data.action[8:] }}"
+    - action: notify.mobile_app_handy        # anpassen
+      data:
+        message: clear_notification
+        data:
+          tag: "hp-{{ trigger.event.data.action[8:] }}"

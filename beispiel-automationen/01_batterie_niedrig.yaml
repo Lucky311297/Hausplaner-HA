@@ -1,0 +1,20 @@
+# Batterie < 20 % → Aufgabe „Batterie wechseln: <Gerät>“ (keine Duplikate dank dedupe)
+alias: "Haushaltsplaner – Batterie wechseln"
+mode: queued
+triggers:
+  - trigger: numeric_state
+    entity_id:
+      - sensor.rauchmelder_flur_batterie      # anpassen
+      - sensor.fensterkontakt_bad_batterie    # anpassen
+    below: 20
+    for: "01:00:00"
+actions:
+  - action: haushaltsplaner.task_create
+    data:
+      title: "Batterie wechseln: {{ state_attr(trigger.entity_id, 'friendly_name') }}"
+      area: technik
+      priority: hoch
+      due: "{{ now().date() + timedelta(days=2) }}"
+      tags: [batterie]
+      notes: "Ladestand {{ trigger.to_state.state }} % (automatisch erstellt)"
+      dedupe: true

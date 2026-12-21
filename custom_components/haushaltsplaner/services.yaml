@@ -1,0 +1,98 @@
+task_create:
+  fields:
+    title:
+      required: true
+      example: "Rasen düngen"
+      selector:
+        text:
+    area:
+      selector:
+        select:
+          options: [haus, garten, haushalt, technik]
+          translation_key: area
+    due:
+      selector:
+        date:
+    priority:
+      selector:
+        select:
+          options: [niedrig, normal, hoch]
+          translation_key: priority
+    tags:
+      selector:
+        text:
+          multiple: true
+    notes:
+      selector:
+        text:
+          multiline: true
+    assignee:
+      example: "person.anna"
+      selector:
+        text:
+    duration_min:
+      selector:
+        number:
+          min: 1
+          max: 1440
+          mode: box
+    recurrence_freq:
+      selector:
+        select:
+          options: [day, week, month, year]
+          translation_key: recurrence_freq
+    recurrence_interval:
+      selector:
+        number:
+          min: 1
+          max: 365
+          mode: box
+    recurrence_mode:
+      selector:
+        select:
+          options: [fixed, from_completion]
+          translation_key: recurrence_mode
+    dedupe:
+      default: true
+      selector:
+        boolean:
+task_complete:
+  fields:
+    task_id:
+      selector:
+        text:
+    title:
+      selector:
+        text:
+bulk_reschedule:
+  fields:
+    days:
+      required: true
+      selector:
+        number:
+          min: -365
+          max: 365
+          mode: box
+    area:
+      selector:
+        select:
+          options: [haus, garten, haushalt, technik]
+          translation_key: area
+    include_overdue:
+      default: true
+      selector:
+        boolean:
+idea_create:
+  fields:
+    title:
+      required: true
+      selector:
+        text:
+    body:
+      selector:
+        text:
+          multiline: true
+    tags:
+      selector:
+        text:
+          multiple: true

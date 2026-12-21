@@ -1,0 +1,33 @@
+HAUSHALTSPLANER – INSTALLATION IN HOME ASSISTANT
+================================================
+
+1) Per HACS: Benutzerdefiniertes Repository https://github.com/Lucky311297/Hausplaner-HA
+   (Typ Integration) hinzufügen und „Haushaltsplaner“ herunterladen.
+   Oder manuell: den Ordner  custom_components/haushaltsplaner
+   nach        /config/custom_components/haushaltsplaner   kopieren.
+   (Zugriff z. B. über die Apps "Samba share", "Studio Code Server" oder "File editor".
+    Existiert /config/custom_components noch nicht, einfach anlegen.)
+
+   Danach muss es so aussehen:
+     /config/custom_components/haushaltsplaner/manifest.json
+     /config/custom_components/haushaltsplaner/__init__.py
+     /config/custom_components/haushaltsplaner/frontend/haushaltsplaner-panel.js
+
+2) Home Assistant neu starten (Einstellungen → System → Neu starten).
+
+3) Einstellungen → Geräte & Dienste → "+ Integration hinzufügen" → "Haushaltsplaner".
+
+4) Links in der Seitenleiste erscheint "Haushalt" (für alle Benutzer).
+   Zum Ausprobieren: Tab "Haus" → "Demo-Daten laden" (nur Admins).
+
+5) Dashboard-Kachel: Dashboard bearbeiten → Karte hinzufügen → "Haushaltsplaner" suchen
+   oder manuell:   type: custom:haushaltsplaner-summary-card
+
+Lädt das Panel nach einem Update nicht neu: Browser-Cache leeren bzw. in der
+Companion-App "Frontend-Cache zurücksetzen" (Einstellungen → Fehlerbehebung).
+
+LIVE-DEMO: haushaltsplaner-live-demo.html im Browser öffnen (offline, Beispieldaten,
+Änderungen werden nicht gespeichert).
+
+BEISPIEL-AUTOMATIONEN: Ordner beispiel-automationen/ – YAML in eine neue Automation
+(„In YAML bearbeiten“) kopieren und die mit "# anpassen" markierten Entitäten ersetzen.

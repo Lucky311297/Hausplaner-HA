@@ -1,0 +1,31 @@
+# Abends gießen erinnern – nur wenn heute kaum Regen fiel und morgen keiner erwartet wird
+alias: "Haushaltsplaner – Garten gießen bei Trockenheit"
+triggers:
+  - trigger: time
+    at: "18:00:00"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.regen_heute_mm         # anpassen (Wetterstation)
+    below: 2
+  - condition: numeric_state
+    entity_id: weather.forecast_home
+    attribute: temperature
+    above: 18
+actions:
+  - action: weather.get_forecasts
+    target: { entity_id: weather.forecast_home }
+    data: { type: daily }
+    response_variable: fc
+  - variables:
+      regen_morgen: "{{ fc['weather.forecast_home'].forecast[1].precipitation | default(0) | float(0) }}"
+  - condition: template
+    value_template: "{{ regen_morgen < 1 }}"
+  - action: haushaltsplaner.task_create
+    data:
+      title: "Garten gießen"
+      area: garten
+      due: "{{ now().date() }}"
+      duration_min: 20
+      tags: [giessen]
+      notes: "Regen heute {{ states('sensor.regen_heute_mm') }} mm, morgen erwartet {{ regen_morgen }} mm."
+      dedupe: true

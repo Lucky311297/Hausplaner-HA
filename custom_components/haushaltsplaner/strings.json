@@ -1,0 +1,186 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Haushaltsplaner",
+        "description": "Haushaltsplaner einrichten. Es wird eine Seitenleisten-Ansicht und eine Lovelace-Karte hinzugefügt."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Haushaltsplaner ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Seitenleiste",
+        "data": {
+          "sidebar_title": "Titel in der Seitenleiste",
+          "sidebar_icon": "Symbol in der Seitenleiste"
+        },
+        "data_description": {
+          "sidebar_icon": "z. B. mdi:home-heart"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "heute_offen": {
+        "name": "Heute offen"
+      },
+      "ueberfaellig": {
+        "name": "Überfällig"
+      },
+      "wochenfortschritt": {
+        "name": "Wochenfortschritt"
+      },
+      "ideen_offen": {
+        "name": "Offene Ideen"
+      },
+      "projekte_aktiv": {
+        "name": "Aktive Projekte"
+      },
+      "naechste_aufgabe": {
+        "name": "Nächste Aufgabe"
+      }
+    }
+  },
+  "selector": {
+    "area": {
+      "options": {
+        "haus": "Haus",
+        "garten": "Garten",
+        "haushalt": "Haushalt",
+        "technik": "Technik"
+      }
+    },
+    "priority": {
+      "options": {
+        "niedrig": "Niedrig",
+        "normal": "Normal",
+        "hoch": "Hoch"
+      }
+    },
+    "recurrence_freq": {
+      "options": {
+        "day": "Täglich",
+        "week": "Wöchentlich",
+        "month": "Monatlich",
+        "year": "Jährlich"
+      }
+    },
+    "recurrence_mode": {
+      "options": {
+        "fixed": "Fester Rhythmus",
+        "from_completion": "Ab Erledigung"
+      }
+    }
+  },
+  "services": {
+    "task_create": {
+      "name": "Aufgabe anlegen",
+      "description": "Legt eine Aufgabe an (optional ohne Duplikate).",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Titel der Aufgabe"
+        },
+        "area": {
+          "name": "Bereich",
+          "description": ""
+        },
+        "due": {
+          "name": "Fällig am",
+          "description": ""
+        },
+        "priority": {
+          "name": "Priorität",
+          "description": ""
+        },
+        "tags": {
+          "name": "Tags",
+          "description": ""
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": ""
+        },
+        "assignee": {
+          "name": "Zuständig",
+          "description": "Benutzer-ID oder person.*-Entität"
+        },
+        "duration_min": {
+          "name": "Dauer (Min.)",
+          "description": ""
+        },
+        "recurrence_freq": {
+          "name": "Wiederholung",
+          "description": ""
+        },
+        "recurrence_interval": {
+          "name": "Intervall",
+          "description": ""
+        },
+        "recurrence_mode": {
+          "name": "Modus",
+          "description": ""
+        },
+        "dedupe": {
+          "name": "Duplikate vermeiden",
+          "description": "Keine neue Aufgabe, wenn eine offene mit gleichem Titel existiert."
+        }
+      }
+    },
+    "task_complete": {
+      "name": "Aufgabe erledigen",
+      "description": "Schließt eine Aufgabe per ID oder Titel ab.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": ""
+        },
+        "title": {
+          "name": "Titel",
+          "description": ""
+        }
+      }
+    },
+    "bulk_reschedule": {
+      "name": "Aufgaben verschieben",
+      "description": "Verschiebt alle offenen Aufgaben mit Fälligkeit.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": ""
+        },
+        "area": {
+          "name": "Bereich",
+          "description": ""
+        },
+        "include_overdue": {
+          "name": "Überfällige einschließen",
+          "description": ""
+        }
+      }
+    },
+    "idea_create": {
+      "name": "Idee anlegen",
+      "description": "Legt eine neue Idee an.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": ""
+        },
+        "body": {
+          "name": "Beschreibung",
+          "description": ""
+        },
+        "tags": {
+          "name": "Tags",
+          "description": ""
+        }
+      }
+    }
+  }
+}

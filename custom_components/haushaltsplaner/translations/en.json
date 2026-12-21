@@ -1,0 +1,186 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Haushaltsplaner",
+        "description": "Set up Haushaltsplaner. This adds a sidebar panel and a Lovelace card."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Haushaltsplaner is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sidebar",
+        "data": {
+          "sidebar_title": "Sidebar title",
+          "sidebar_icon": "Sidebar icon"
+        },
+        "data_description": {
+          "sidebar_icon": "e.g. mdi:home-heart"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "heute_offen": {
+        "name": "Due today"
+      },
+      "ueberfaellig": {
+        "name": "Overdue"
+      },
+      "wochenfortschritt": {
+        "name": "Weekly progress"
+      },
+      "ideen_offen": {
+        "name": "Open ideas"
+      },
+      "projekte_aktiv": {
+        "name": "Active projects"
+      },
+      "naechste_aufgabe": {
+        "name": "Next task"
+      }
+    }
+  },
+  "selector": {
+    "area": {
+      "options": {
+        "haus": "Haus",
+        "garten": "Garten",
+        "haushalt": "Haushalt",
+        "technik": "Technik"
+      }
+    },
+    "priority": {
+      "options": {
+        "niedrig": "Low",
+        "normal": "Normal",
+        "hoch": "High"
+      }
+    },
+    "recurrence_freq": {
+      "options": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly",
+        "year": "Yearly"
+      }
+    },
+    "recurrence_mode": {
+      "options": {
+        "fixed": "Fixed schedule",
+        "from_completion": "From completion"
+      }
+    }
+  },
+  "services": {
+    "task_create": {
+      "name": "Create task",
+      "description": "Creates a task (optionally without duplicates).",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "Task title"
+        },
+        "area": {
+          "name": "Area",
+          "description": ""
+        },
+        "due": {
+          "name": "Due date",
+          "description": ""
+        },
+        "priority": {
+          "name": "Priority",
+          "description": ""
+        },
+        "tags": {
+          "name": "Tags",
+          "description": ""
+        },
+        "notes": {
+          "name": "Notes",
+          "description": ""
+        },
+        "assignee": {
+          "name": "Assignee",
+          "description": "User ID or person.* entity"
+        },
+        "duration_min": {
+          "name": "Duration (min)",
+          "description": ""
+        },
+        "recurrence_freq": {
+          "name": "Recurrence",
+          "description": ""
+        },
+        "recurrence_interval": {
+          "name": "Interval",
+          "description": ""
+        },
+        "recurrence_mode": {
+          "name": "Mode",
+          "description": ""
+        },
+        "dedupe": {
+          "name": "Avoid duplicates",
+          "description": "Do not create if an open task with the same title exists."
+        }
+      }
+    },
+    "task_complete": {
+      "name": "Complete task",
+      "description": "Completes a task by ID or title.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": ""
+        },
+        "title": {
+          "name": "Title",
+          "description": ""
+        }
+      }
+    },
+    "bulk_reschedule": {
+      "name": "Reschedule tasks",
+      "description": "Shifts all open tasks with a due date.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": ""
+        },
+        "area": {
+          "name": "Area",
+          "description": ""
+        },
+        "include_overdue": {
+          "name": "Include overdue",
+          "description": ""
+        }
+      }
+    },
+    "idea_create": {
+      "name": "Create idea",
+      "description": "Creates a new idea.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": ""
+        },
+        "body": {
+          "name": "Body",
+          "description": ""
+        },
+        "tags": {
+          "name": "Tags",
+          "description": ""
+        }
+      }
+    }
+  }
+}
