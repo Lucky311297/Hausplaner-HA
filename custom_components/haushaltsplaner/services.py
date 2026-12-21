@@ -24,12 +24,15 @@ from .const import (
     PRIORITIES,
     RECURRENCE_MODES,
 )
-from .store import HaushaltError, HaushaltsStore
+from .store import KIND_TO_COLLECTION, HaushaltError, HaushaltsStore
 
 SERVICE_TASK_CREATE = "task_create"
 SERVICE_TASK_COMPLETE = "task_complete"
 SERVICE_BULK_RESCHEDULE = "bulk_reschedule"
 SERVICE_IDEA_CREATE = "idea_create"
+SERVICE_ITEM_CREATE = "item_create"
+
+ITEM_KINDS = ("task", "project", "idea", "device")
 
 TASK_CREATE_SCHEMA = vol.Schema(
     {
@@ -68,6 +71,15 @@ IDEA_CREATE_SCHEMA = vol.Schema(
         vol.Required("title"): vol.All(cv.string, vol.Strip, vol.Length(min=1, max=200)),
         vol.Optional("body"): vol.All(cv.string, vol.Length(max=5000)),
         vol.Optional("tags"): vol.All(cv.ensure_list, [vol.All(cv.string, vol.Length(min=1, max=40))], vol.Length(max=20)),
+    }
+)
+
+
+ITEM_CREATE_SCHEMA = vol.Schema(
+    {
+        vol.Required("kind"): vol.In(ITEM_KINDS),
+        vol.Required("data"): dict,
+        vol.Optional("dedupe", default=True): cv.boolean,
     }
 )
 
@@ -187,11 +199,41 @@ def async_register_services(hass: HomeAssistant) -> None:
         idea = store.create("idea", fields, call.context.user_id, call.context)
         return {"idea_id": idea["id"]}
 
+    async def item_create(call: ServiceCall) -> ServiceResponse:
+        """Create any item (task, project, idea, device) with all fields."""
+        from .websocket import TITLE_KEYS, item_fields_schema  # noqa: PLC0415
+
+        store = _store(hass)
+        kind = call.data["kind"]
+        try:
+            fields = item_fields_schema(kind)(dict(call.data["data"]))
+        except vol.Invalid as err:
+            raise ServiceValidationError(f"Ungültige Daten: {err}") from err
+        if kind == "task":
+            fields.setdefault(
+                "source", "automation" if call.context.user_id is None else "service"
+            )
+        if call.data["dedupe"]:
+            key = TITLE_KEYS[kind]
+            wanted = _norm(fields[key])
+            collection = store.data[KIND_TO_COLLECTION[kind]]
+            for existing in collection.values():
+                if _norm(existing.get(key, "")) == wanted and existing.get(
+                    "status", "open"
+                ) not in ("done", "fertig", "archiv"):
+                    return {"kind": kind, "id": existing["id"], "created": False}
+        try:
+            item = store.create(kind, fields, call.context.user_id, call.context)
+        except HaushaltError as err:
+            raise ServiceValidationError(err.message) from err
+        return {"kind": kind, "id": item["id"], "created": True}
+
     for name, handler, schema in (
         (SERVICE_TASK_CREATE, task_create, TASK_CREATE_SCHEMA),
         (SERVICE_TASK_COMPLETE, task_complete, TASK_COMPLETE_SCHEMA),
         (SERVICE_BULK_RESCHEDULE, bulk_reschedule, BULK_RESCHEDULE_SCHEMA),
         (SERVICE_IDEA_CREATE, idea_create, IDEA_CREATE_SCHEMA),
+        (SERVICE_ITEM_CREATE, item_create, ITEM_CREATE_SCHEMA),
     ):
         hass.services.async_register(
             DOMAIN,
@@ -210,5 +252,6 @@ def async_unregister_services(hass: HomeAssistant) -> None:
         SERVICE_TASK_COMPLETE,
         SERVICE_BULK_RESCHEDULE,
         SERVICE_IDEA_CREATE,
+        SERVICE_ITEM_CREATE,
     ):
         hass.services.async_remove(DOMAIN, name)

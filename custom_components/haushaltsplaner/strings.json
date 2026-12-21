@@ -181,6 +181,24 @@
           "description": ""
         }
       }
+    },
+    "item_create": {
+      "name": "Eintrag anlegen",
+      "description": "Legt Aufgabe, Projekt, Idee oder Gerät mit allen Feldern an (wie im Panel).",
+      "fields": {
+        "kind": {
+          "name": "Art",
+          "description": "task, project, idea oder device"
+        },
+        "data": {
+          "name": "Daten",
+          "description": "Felder wie im Panel, z. B. title, area, materials, budget, project_id"
+        },
+        "dedupe": {
+          "name": "Keine Duplikate",
+          "description": "Gleichnamigen offenen Eintrag nicht doppelt anlegen"
+        }
+      }
     }
   }
 }

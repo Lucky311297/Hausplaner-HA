@@ -96,3 +96,19 @@ idea_create:
       selector:
         text:
           multiple: true
+item_create:
+  fields:
+    kind:
+      required: true
+      selector:
+        select:
+          options: [task, project, idea, device]
+    data:
+      required: true
+      example: '{"title": "Zaun streichen", "area": "garten"}'
+      selector:
+        object:
+    dedupe:
+      default: true
+      selector:
+        boolean:

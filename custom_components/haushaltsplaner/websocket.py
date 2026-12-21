@@ -209,6 +209,16 @@ def _create_schema(kind: str) -> dict[Any, Any]:
     return schema
 
 
+TITLE_KEYS = REQUIRED
+
+
+def item_fields_schema(kind: str) -> vol.Schema:
+    """Schema for the item_create service (same rules as the panel)."""
+    schema = _create_schema(kind)
+    schema.pop(vol.Optional("expected_revision"), None)
+    return vol.Schema(schema, extra=vol.PREVENT_EXTRA)
+
+
 def _update_schema(kind: str) -> dict[Any, Any]:
     return {
         vol.Required("item_id"): ID,

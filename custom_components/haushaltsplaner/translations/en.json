@@ -181,6 +181,24 @@
           "description": ""
         }
       }
+    },
+    "item_create": {
+      "name": "Create item",
+      "description": "Creates a task, project, idea or device with all fields.",
+      "fields": {
+        "kind": {
+          "name": "Kind",
+          "description": "task, project, idea oder device"
+        },
+        "data": {
+          "name": "Data",
+          "description": "Felder wie im Panel, z. B. title, area, materials, budget, project_id"
+        },
+        "dedupe": {
+          "name": "Dedupe",
+          "description": ""
+        }
+      }
     }
   }
 }
