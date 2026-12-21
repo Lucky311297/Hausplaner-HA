@@ -31,6 +31,7 @@ SERVICE_TASK_COMPLETE = "task_complete"
 SERVICE_BULK_RESCHEDULE = "bulk_reschedule"
 SERVICE_IDEA_CREATE = "idea_create"
 SERVICE_ITEM_CREATE = "item_create"
+SERVICE_ITEM_UPDATE = "item_update"
 
 ITEM_KINDS = ("task", "project", "idea", "device")
 
@@ -80,6 +81,15 @@ ITEM_CREATE_SCHEMA = vol.Schema(
         vol.Required("kind"): vol.In(ITEM_KINDS),
         vol.Required("data"): dict,
         vol.Optional("dedupe", default=True): cv.boolean,
+    }
+)
+
+
+ITEM_UPDATE_SCHEMA = vol.Schema(
+    {
+        vol.Required("kind"): vol.In(ITEM_KINDS),
+        vol.Required("item_id"): cv.string,
+        vol.Required("changes"): dict,
     }
 )
 
@@ -228,12 +238,37 @@ def async_register_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError(err.message) from err
         return {"kind": kind, "id": item["id"], "created": True}
 
+    async def item_update(call: ServiceCall) -> ServiceResponse:
+        """Change fields of an item; does nothing if nothing really changes."""
+        from .websocket import item_changes_schema  # noqa: PLC0415
+
+        store = _store(hass)
+        kind = call.data["kind"]
+        try:
+            changes = item_changes_schema(kind)(dict(call.data["changes"]))
+            current = store.get_item(kind, call.data["item_id"])
+        except vol.Invalid as err:
+            raise ServiceValidationError(f"Ungültige Daten: {err}") from err
+        except HaushaltError as err:
+            raise ServiceValidationError(err.message) from err
+        changes = {k: v for k, v in changes.items() if current.get(k) != v}
+        if not changes:
+            return {"kind": kind, "id": call.data["item_id"], "changed": False}
+        try:
+            store.update(
+                kind, call.data["item_id"], changes, call.context.user_id, None, call.context
+            )
+        except HaushaltError as err:
+            raise ServiceValidationError(err.message) from err
+        return {"kind": kind, "id": call.data["item_id"], "changed": True}
+
     for name, handler, schema in (
         (SERVICE_TASK_CREATE, task_create, TASK_CREATE_SCHEMA),
         (SERVICE_TASK_COMPLETE, task_complete, TASK_COMPLETE_SCHEMA),
         (SERVICE_BULK_RESCHEDULE, bulk_reschedule, BULK_RESCHEDULE_SCHEMA),
         (SERVICE_IDEA_CREATE, idea_create, IDEA_CREATE_SCHEMA),
         (SERVICE_ITEM_CREATE, item_create, ITEM_CREATE_SCHEMA),
+        (SERVICE_ITEM_UPDATE, item_update, ITEM_UPDATE_SCHEMA),
     ):
         hass.services.async_register(
             DOMAIN,
@@ -253,5 +288,6 @@ def async_unregister_services(hass: HomeAssistant) -> None:
         SERVICE_BULK_RESCHEDULE,
         SERVICE_IDEA_CREATE,
         SERVICE_ITEM_CREATE,
+        SERVICE_ITEM_UPDATE,
     ):
         hass.services.async_remove(DOMAIN, name)

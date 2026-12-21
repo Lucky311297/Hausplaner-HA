@@ -49,6 +49,8 @@ und `haushaltsplaner_updated` (`kind, action, id, user_id`).
 | `haushaltsplaner.task_complete` | `task_id` oder `title` | `task_id`, `next_due` |
 | `haushaltsplaner.bulk_reschedule` | `days`, `area`, `include_overdue` | `count` |
 | `haushaltsplaner.idea_create` | `title`, `body`, `tags` | `idea_id` |
+| `haushaltsplaner.item_create` | `kind` (task/project/idea/device), `data` (alle Felder wie im Panel, z. B. `materials`, `budget`, `project_id`, `device_id`), `dedupe` | `id`, `created` |
+| `haushaltsplaner.item_update` | `kind`, `item_id`, `changes` | `id`, `changed` |
 
 ### Beispiel: Batterie unter 20 % → Aufgabe
 ```yaml

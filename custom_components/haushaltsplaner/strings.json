@@ -199,6 +199,24 @@
           "description": "Gleichnamigen offenen Eintrag nicht doppelt anlegen"
         }
       }
+    },
+    "item_update": {
+      "name": "Eintrag ändern",
+      "description": "Ändert Felder eines Eintrags; ohne echte Änderung passiert nichts.",
+      "fields": {
+        "kind": {
+          "name": "Art",
+          "description": "task, project, idea oder device"
+        },
+        "item_id": {
+          "name": "ID",
+          "description": ""
+        },
+        "changes": {
+          "name": "Änderungen",
+          "description": "z. B. {\"priority\": \"hoch\"}"
+        }
+      }
     }
   }
 }

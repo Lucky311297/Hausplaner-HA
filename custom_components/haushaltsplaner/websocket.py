@@ -219,6 +219,17 @@ def item_fields_schema(kind: str) -> vol.Schema:
     return vol.Schema(schema, extra=vol.PREVENT_EXTRA)
 
 
+def item_changes_schema(kind: str) -> vol.Schema:
+    """Schema for the item_update service changes."""
+    return vol.All(
+        vol.Schema(
+            {vol.Optional(k): v for k, v in FIELDS[kind].items()},
+            extra=vol.PREVENT_EXTRA,
+        ),
+        vol.Length(min=1),
+    )
+
+
 def _update_schema(kind: str) -> dict[Any, Any]:
     return {
         vol.Required("item_id"): ID,

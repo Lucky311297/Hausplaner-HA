@@ -112,3 +112,19 @@ item_create:
       default: true
       selector:
         boolean:
+item_update:
+  fields:
+    kind:
+      required: true
+      selector:
+        select:
+          options: [task, project, idea, device]
+    item_id:
+      required: true
+      selector:
+        text:
+    changes:
+      required: true
+      example: '{"priority": "hoch"}'
+      selector:
+        object:

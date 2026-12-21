@@ -199,6 +199,24 @@
           "description": ""
         }
       }
+    },
+    "item_update": {
+      "name": "Update item",
+      "description": "Changes fields of an item; no-op if nothing changes.",
+      "fields": {
+        "kind": {
+          "name": "Kind",
+          "description": "task, project, idea oder device"
+        },
+        "item_id": {
+          "name": "ID",
+          "description": ""
+        },
+        "changes": {
+          "name": "Changes",
+          "description": "z. B. {\"priority\": \"hoch\"}"
+        }
+      }
     }
   }
 }
